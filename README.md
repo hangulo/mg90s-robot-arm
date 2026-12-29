@@ -11,6 +11,10 @@ hobby servos and an ESP32-S3, prints in about **88 g of PLA** without supports,
 and you drive it from a web page on your phone. No app, no extra Arduino
 libraries.
 
+<a href="https://x.com/hectorangulo_/status/2137747168379408481"><img src="photos/arm-moving.webp" width="360" alt="The arm copies a small 3D arm on a phone as a thumb drags it"></a>
+
+*Drag the 3D arm on the phone, and the real one follows. December 28, 2026.*
+
 **Videos and progress:** [@hectorangulo_ on X](https://x.com/hectorangulo_)
 
 > **Using a different starter kit?** Many diagrams here show the Freenove
