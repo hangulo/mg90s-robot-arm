@@ -287,12 +287,23 @@ git. Never commit it.
 
 ## Assembly
 
-Step-by-step instructions with a picture each:
-**[docs/assembly.md](docs/assembly.md)**.
+**[The full guide](docs/assembly.md) has a lettered picture for every step**, from
+centering the servos to the first move. This is how the arm goes together:
 
-The short version: center every servo, base servo (F) into the base (A), ring
-(H) and turntable (B) on top, shoulder servo, upper arm (C), forearm (D), claw
-finger (E).
+| 1. Base servo | 2. Turntable | 3. Shoulder servo |
+|:---:|:---:|:---:|
+| [![Base servo](photos/step-1-base-servo.png)](docs/assembly.md#step-1-base-servo) | [![Turntable](photos/step-2-turntable.png)](docs/assembly.md#step-2-turntable) | [![Shoulder servo](photos/step-3-shoulder-servo.png)](docs/assembly.md#step-3-shoulder-servo) |
+| Goes in from below, cable out through the notch | Sits on the bearing ring and locks onto the servo | Slides in sideways, cable end at the top |
+
+| 4. Upper arm | 5. Forearm and claw | 6 to 9. Power, wiring, first move |
+|:---:|:---:|:---:|
+| [![Upper arm](photos/step-4-upper-arm.png)](docs/assembly.md#step-4-upper-arm) | [![Forearm and claw](photos/step-5-forearm-and-claw.png)](docs/assembly.md#step-5-forearm-and-claw) | [![The arm awake](photos/arm-awake.jpg)](docs/assembly.md#step-6-servo-power) |
+| Presses onto the shoulder's shaft, level | Two more servos, then the claw finger | Measure 5 V, plug in, press Wake up |
+
+*Tap a picture to open its step, where its letters are explained.*
+
+Before step 1, [center every servo](docs/assembly.md#before-you-start-center-every-servo).
+A servo that isn't centered puts its joint on crooked.
 
 ## Make your own version
 
