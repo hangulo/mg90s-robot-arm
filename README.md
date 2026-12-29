@@ -36,7 +36,7 @@ under it.
 | **Control** | Web page on your own Wi-Fi: 3D view, thumb pads, drag the hand, saved poses |
 | **Printed parts** | 6, in PLA, about 85 g (estimate) |
 | **Version** | v0.1 (2026-12-29) |
-| **License** | [Not chosen yet](#license) |
+| **License** | [CC BY-SA 4.0](LICENSE) |
 
 ![The arm awake, holding its starting pose](photos/arm-awake.jpg)
 
@@ -321,7 +321,8 @@ or files with it. The 3D design, code and pictures were made with Claude.
 
 ## License
 
-Not chosen yet. Until there is one, please ask before you reuse or sell the files.
+[CC BY-SA 4.0](LICENSE). Use it, change it, sell it. Give credit and share your
+version under the same license.
 
 **No warranty.** Printed parts fail. Don't put this anywhere a failure could
 hurt someone, and have someone qualified check the design and wiring before you
