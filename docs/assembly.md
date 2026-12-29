@@ -7,6 +7,9 @@ has its own letters**, explained right under it.
 
 Work with everything unplugged unless a step says otherwise.
 
+The wiring pictures show the Freenove ESP32-S3 starter kit. With another kit, match
+the pin numbers, not the holes.
+
 ## Before you start: center every servo
 
 Do this with nothing on the servo's shaft. A servo that isn't centered puts its

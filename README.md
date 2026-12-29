@@ -7,9 +7,18 @@
 > [Status](#status) before you build one.
 
 A small desk arm that turns, lifts, bends and grips. It runs on four MG90S
-hobby servos and an ESP32-S3, prints in about **85 g of PLA** without supports,
+hobby servos and an ESP32-S3, prints in about **88 g of PLA** without supports,
 and you drive it from a web page on your phone. No app, no extra Arduino
 libraries.
+
+> **Using a different starter kit?** Many diagrams here show the Freenove
+> ESP32-S3 starter kit. Other ESP32 kits should be very similar, because their
+> breadboards are, so you can still follow along. The pins may sit in different
+> places on your board or extension board, so go by the pin **number**, not the
+> hole. If your board doesn't have pins 41 and 42, pick two free ones and change
+> `SDA_PIN` and `SCL_PIN` at the top of
+> [the code](firmware/starter_arm_pca9685/starter_arm_pca9685.ino).
+> `servo_test` uses pin 1, set by `SERVO_PIN`.
 
 ![MG90S Robot Arm, exploded](photos/arm-exploded.png)
 
@@ -25,16 +34,19 @@ under it.
 
 | | |
 |---|---|
+| **Cost** | About $38 if you have the ESP32-S3 kit, wires and filament, about $123 from zero ([parts list](#bill-of-materials)) |
 | **Joints** | 4: base turn, shoulder, elbow, claw |
-| **Servos** | 4 × MG90S, 180 degrees (used here: Miuzei) |
+| **Joint limits in the code** | Base 80 degrees each way, shoulder -30 to 75, elbow -100 to 60, claw 2 to 50 |
+| **Joint speed** | 90 degrees per second at most (set in the code) |
+| **Servos** | 4 × MG90S, 180 degrees, 1.8 kg·cm at 4.8 V, 13.5 g each (used here: Miuzei) |
 | **Reach** | 142 mm from the shoulder to the middle of the grip (design) |
 | **Shoulder height** | 81 mm above the desk (design) |
 | **Base** | 128 mm across |
 | **Load** | Keep it under about 20 g (estimate, not tested) |
 | **Controller** | Freenove ESP32-S3 WROOM and a PCA9685 servo board |
-| **Servo power** | 5 V, 3 A, separate from the ESP32 |
+| **Servo power** | 5 V, 3 A, separate from the ESP32. One servo draws about 120 to 250 mA moving and 700 mA stuck ([source](https://protosupplies.com/product/servo-motor-micro-mg90s/)) |
 | **Control** | Web page on your own Wi-Fi: 3D view, thumb pads, drag the hand, saved poses |
-| **Printed parts** | 6, in PLA, about 85 g (estimate) |
+| **Printed parts** | 6, in PLA, about 88 g (estimate) |
 | **Version** | v0.1 (2026-12-29) |
 | **License** | [CC BY-SA 4.0](LICENSE) |
 
@@ -91,32 +103,38 @@ No soldering, if your PCA9685 board comes with its pins already on.
 
 ## Bill of materials
 
-Machine-readable source: [`bom.json`](bom.json).
+Machine-readable source: [`bom.json`](bom.json). Prices are in US dollars, for
+the smallest pack you can buy, before shipping and tax. They were looked up in
+late 2026, so check them before you order.
 
-| # | Item | Qty | Notes |
-|---|------|-----|-------|
-| 1 | MG90S servo, 180 degrees | 4 | The levers (G) and screws come in the bags. A "360 degree" or "continuous" servo won't work |
-| 2 | PCA9685 16-channel servo board | 1 | Get one with the pins soldered on |
-| 3 | Freenove ESP32-S3 WROOM board | 1 | From the Freenove ESP32-S3 kit |
-| 4 | Freenove GPIO extension board and breadboard | 1 | From the same kit |
-| 5 | USB-C socket to 2 screw terminals, 5 V 3 A | 1 | $9.99 for a pack of 5 (December 2026) |
-| 6 | Jumper wires, male to female | 7 | 4 to the servo board, 3 to lengthen the claw's cable |
-| 7 | Jumper wires, male to male | 4 | Servo power. Centering a servo borrows 3 |
-| 8 | PLA | about 85 g | One or two colors |
+| # | Item | Qty | Price | Notes |
+|---|------|-----|-------|-------|
+| 1 | MG90S servo, 180 degrees | 4 | about $20.10 for 4 | Used here: Miuzei, pack of 4. The price is from an [eBay listing](https://www.ebay.com/itm/117400812564) that ended in November. [Waveshare](https://www.waveshare.com/mg90s-servo.htm) sells single ones for about $2.50. The levers (G) and screws come in the bags. A "360 degree" or "continuous" servo won't work |
+| 2 | PCA9685 16-channel servo board | 1 | [$7.49](https://shillehtek.com/products/pca9685-16-channel-12-bit-pwm-servo-motor-driver-i2c-for-arduino) | Get one with the pins soldered on, like this one |
+| 3 | USB-C socket to 2 screw terminals, 5 V 3 A | 1 | $9.99 for 5 | MEIRIYFA on Amazon, B0H2Q1CMPX |
+| | **If you already have the kit, wires and filament** | | **$37.58** | |
+| 4 | Freenove ESP32-S3 Ultimate Starter Kit (FNK0082) | 1 | [$59.99](https://store.freenove.com/collections/for-esp32-s3) | The arm uses three things from it: the ESP32-S3 WROOM board, the GPIO extension board and the breadboard. The board alone is [$19.99](https://store.freenove.com/products/fnk0085), but then you need your own way to wire it. [Another starter kit](#mg90s-robot-arm-a-3d-printable-four-servo-desk-arm) should work too |
+| 5 | Jumper wires, male to female | 7 | [$3.95 for 40](https://www.adafruit.com/product/826) | 4 to the servo board, 3 to lengthen the claw's cable. Check your kit first |
+| 6 | Jumper wires, male to male | 4 | [$3.95 for 40](https://adafruit.com/product/759) | Servo power. Centering a servo borrows 3. Check your kit first |
+| 7 | PLA, 1.75 mm | 88 g | [$17.99 for 1 kg](https://3dprintgearlab.com/guides/bambu-lab-filament/) | One arm uses about $1.60 of it |
+| | **Everything, from zero** | | **$123.46** | |
 
-Only one price was written down during the build, so there is no total yet.
+No 5V 3A USB-C charger at home? A 20 W one is about $15 to $20 more.
 
 ## Printed parts
 
-| | Part | Qty | Walls | Infill | File |
-|---|---|---|---|---|---|
-| **A** | Base | 1 | 3 | 20% | `base` |
-| **B** | Turntable | 1 | 3 | 30% | `turntable` |
-| **C** | Upper arm | 1 | 4 | 30% | `upper-arm` |
-| **D** | Forearm | 1 | 4 | 30% | `forearm` |
-| **E** | Claw finger | 1 | 4 | 30% | `claw-finger` |
-| **H** | Bearing ring | 1 | 3 | 100% | `bearing-ring-3.6` |
-| | Lever pocket test (optional) | 1 | 4 | 30% | `lever-pocket-test` |
+| | Part | Qty | Size as printed (mm) | Walls | Infill | File |
+|---|---|---|---|---|---|---|
+| **A** | Base | 1 | 128 x 127 x 48 | 3 | 20% | `base` |
+| **B** | Turntable | 1 | 46 x 46 x 43 | 3 | 30% | `turntable` |
+| **C** | Upper arm | 1 | 84 x 21 x 5 | 4 | 30% | `upper-arm` |
+| **D** | Forearm | 1 | 102 x 21 x 15.5 | 4 | 30% | `forearm` |
+| **E** | Claw finger | 1 | 52 x 20 x 15.5 | 4 | 30% | `claw-finger` |
+| **H** | Bearing ring | 1 | 42 x 42 x 3.6 | 3 | 100% | `bearing-ring-3.6` |
+| | Lever pocket test (optional) | 1 | 50 x 32 x 5 | 4 | 30% | `lever-pocket-test` |
+
+The base takes about 61 g and the other five parts together about 27 g
+(estimates).
 
 ### Print settings
 
@@ -199,8 +217,8 @@ Arduino IDE with the ESP32 core 3.x. Nothing else to install.
 
    | Tools menu | Setting |
    |---|---|
-   | Board | ESP32S3 Dev Module |
-   | Flash Size | 8MB |
+   | Board | ESP32S3 Dev Module, or the one that matches your board |
+   | Flash Size | 8MB, or what your board has |
    | Partition Scheme | 8M with spiffs (3MB APP/1.5MB SPIFFS) |
    | Erase All Flash Before Sketch Upload | Disabled, or it forgets your Wi-Fi and poses |
 
@@ -312,12 +330,6 @@ a mounting screw and S the servo's shaft.*
 None yet. The plan is to measure the lift limit, how closely the hand returns
 to a saved pose, and the current with all four joints moving. Results will go
 in `docs/`.
-
-## Credits
-
-The layout of this page follows
-[HD20 by Robrotics](https://github.com/robrotics/hd20). The arm shares no parts
-or files with it. The 3D design, code and pictures were made with Claude.
 
 ## License
 

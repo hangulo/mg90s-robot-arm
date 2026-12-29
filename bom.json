@@ -1,18 +1,19 @@
 {
-  "$comment": "Bill of materials for one arm. packCost is null where the price wasn't written down during the build.",
+  "$comment": "Bill of materials for one arm. packCost is the price of the smallest pack, before shipping and tax, looked up in late 2026.",
   "id": "mg90s-robot-arm",
   "name": "MG90S Robot Arm",
   "version": "0.1",
   "updated": "2026-12-29",
   "currency": "USD",
+  "totalFromZero": 123.46,
+  "totalWithKitWiresAndFilament": 37.58,
   "items": [
-    { "ref": 1, "item": "MG90S servo", "spec": "180 degrees, 4.8 to 6 V, metal gears", "qty": 4, "packQty": 4, "packCost": null, "note": "Used here: Miuzei. Levers and screws are included" },
-    { "ref": 2, "item": "PCA9685 servo board", "spec": "16 channels, pins soldered on", "qty": 1, "packQty": null, "packCost": null },
-    { "ref": 3, "item": "Freenove ESP32-S3 WROOM board", "spec": "From the Freenove ESP32-S3 kit", "qty": 1, "packQty": null, "packCost": null },
-    { "ref": 4, "item": "Freenove GPIO extension board and breadboard", "spec": "From the same kit", "qty": 1, "packQty": null, "packCost": null },
-    { "ref": 5, "item": "USB-C socket to 2 screw terminals", "spec": "5 V, 3 A", "qty": 1, "packQty": 5, "packCost": 9.99, "note": "Never a 9, 12 or 20 V version" },
-    { "ref": 6, "item": "Jumper wire", "spec": "Male to female", "qty": 7, "packQty": null, "packCost": null },
-    { "ref": 7, "item": "Jumper wire", "spec": "Male to male", "qty": 4, "packQty": null, "packCost": null },
-    { "ref": 8, "item": "PLA filament", "spec": "1.75 mm, about 85 g", "qty": 1, "packQty": null, "packCost": null }
+    {"ref": 1, "item": "MG90S servo", "spec": "180 degrees, 4.8 to 6 V, metal gears", "qty": 4, "unit": "pcs", "packQty": 4, "packCost": 20.1, "source": "https://www.ebay.com/itm/117400812564", "note": "Used here: Miuzei. Levers and screws included. Listing ended November 2026, so an estimate"},
+    {"ref": 2, "item": "PCA9685 servo board", "spec": "16 channels, pins soldered on", "qty": 1, "unit": "pcs", "packQty": 1, "packCost": 7.49, "source": "https://shillehtek.com/products/pca9685-16-channel-12-bit-pwm-servo-motor-driver-i2c-for-arduino"},
+    {"ref": 3, "item": "USB-C socket to 2 screw terminals", "spec": "5 V, 3 A", "qty": 1, "unit": "pcs", "packQty": 5, "packCost": 9.99, "note": "MEIRIYFA, Amazon B0H2Q1CMPX. Never a 9, 12 or 20 V version"},
+    {"ref": 4, "item": "Freenove ESP32-S3 Ultimate Starter Kit", "spec": "FNK0082", "qty": 1, "unit": "pcs", "packQty": 1, "packCost": 59.99, "source": "https://store.freenove.com/collections/for-esp32-s3", "note": "Used from it: ESP32-S3 WROOM board, GPIO extension board, breadboard"},
+    {"ref": 5, "item": "Jumper wire", "spec": "Male to female", "qty": 7, "unit": "pcs", "packQty": 40, "packCost": 3.95, "source": "https://www.adafruit.com/product/826", "note": "Your kit may include these"},
+    {"ref": 6, "item": "Jumper wire", "spec": "Male to male", "qty": 4, "unit": "pcs", "packQty": 40, "packCost": 3.95, "source": "https://adafruit.com/product/759", "note": "Your kit may include these"},
+    {"ref": 7, "item": "PLA filament", "spec": "1.75 mm", "qty": 88, "unit": "g", "packQty": 1000, "packCost": 17.99, "source": "https://3dprintgearlab.com/guides/bambu-lab-filament/", "note": "Weight is an estimate"}
   ]
 }
