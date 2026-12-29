@@ -1,0 +1,16 @@
+partdown 3
+part "Breadboard" {
+  material "ABS"
+  color "#eceef0"
+  mass 80 g
+  bought
+  designation "63-row breadboard (already in the kit)"
+  sketch plan on xy { board = rect(165 mm, 55 mm, corner: 1 mm) }
+  board = extrude(plan, 8.5 mm)
+  sketch gap_plan on xy(8.5 mm) { gap = rect(165 mm, 2.6 mm) }
+  gap = cut(gap_plan, depth: 3 mm)
+  sketch hole_plan on xy(8.5 mm) { holes = repeat(rect(1 mm, 1 mm), at: grid(center: [0, -8.89 mm], count: [63, 5], step: [2.54 mm, 2.54 mm])) + repeat(rect(1 mm, 1 mm), at: grid(center: [0, 8.89 mm], count: [63, 5], step: [2.54 mm, 2.54 mm])) + repeat(rect(1 mm, 1 mm), at: grid(center: [0, -22.86 mm], count: [59, 2], step: [2.54 mm, 2.54 mm])) + repeat(rect(1 mm, 1 mm), at: grid(center: [0, 22.86 mm], count: [59, 2], step: [2.54 mm, 2.54 mm])) }
+  holes = cut(hole_plan, depth: 0.6 mm)
+  frame seat = place(origin: [-24.13 mm, 0, 8.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Bearing ring" {
+  material "PLA"
+  color "#ffc53d"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Takes up the height that varies between servos. Pick the one that stops the wobble.
+  param tall = 3.6 mm in 3..6 mm "Height"
+  sketch plan on xy { ring = circle(d: 42 mm) - circle(d: 36.5 mm) }
+  ring = extrude(plan, tall)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

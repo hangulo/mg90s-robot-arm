@@ -1,0 +1,27 @@
+partdown 3
+part "MG90S servo" {
+  material "ABS"
+  color "#2b3d5c"
+  mass 13.5 g
+  bought
+  designation "Miuzei MG90S servo, 180 degrees"
+  param servo_holes = 27.2 mm in 26..30 mm "Servo: between screw holes"
+  let near_hole = 5.5 mm - servo_holes / 2
+  let far_hole = 5.5 mm + servo_holes / 2
+  // Case size and weight from the box. Tabs, holes, height and shaft measured on a real one.
+  sketch case_plan on xy(-20.2 mm) { case = rect(22.4 mm, 12.1 mm, center: [5.5 mm, 0], corner: 0.6 mm) }
+  case = extrude(case_plan, 22.8 mm)
+  sketch ear_plan on xy(-2.7 mm) { ears = rect(32.2 mm, 12.1 mm, center: [5.5 mm, 0], corner: 0.6 mm) }
+  ears = extrude(ear_plan, 2.7 mm)
+  sketch ear_hole_plan on xy { ear_holes = repeat(circle(d: 2.2 mm), at: [[near_hole, 0], [far_hole, 0]]) }
+  ear_holes = cut(ear_hole_plan, depth: 2.7 mm)
+  sketch tower_plan on xy(2.5 mm) { tower = circle(d: 11.8 mm) + circle(d: 5.6 mm, center: [6.4 mm, 0]) }
+  tower = extrude(tower_plan, 5.8 mm)
+  sketch shaft_plan on xy(8.2 mm) { shaft = circle(d: 4.9 mm) }
+  shaft = extrude(shaft_plan, 4.6 mm)
+  // The lead leaves from the end nearest the shaft, as in the photo of this servo.
+  sketch lead_plan on yz(-8.7 mm) { lead = rect(4 mm, 1.4 mm, center: [0, -14 mm]) }
+  lead = extrude(lead_plan, 3.4 mm)
+  color case.bottom "#1d2a40"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

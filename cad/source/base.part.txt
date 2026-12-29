@@ -1,0 +1,38 @@
+partdown 3
+part "Base" {
+  material "PLA"
+  color "#3f8f9b"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param tall = 48 mm in 46..60 mm "Height"
+  param foot = 128 mm in 120..160 mm "Width at the desk"
+  param servo_shaft = 12.8 mm in 10..14 mm "Servo: tab to shaft tip"
+  param servo_holes = 27.2 mm in 26..30 mm "Servo: between screw holes"
+  let near_hole = 5.5 mm - servo_holes / 2
+  let far_hole = 5.5 mm + servo_holes / 2
+  let deck = servo_shaft - 5.1 mm
+  let half = foot / 2
+  let lean = (half - 28 mm) / (tall - 3 mm)
+  // A wide cone keeps the arm upright when it reaches out. Prints upside down without supports.
+  sketch outside on xz { profile = polygon([[0, 0], [half, 0], [half, 3 mm], [28 mm, tall], [0, tall]], corner: [0, 0, 1 mm, 1.5 mm, 0]) }
+  cone = revolve(outside, axis: y)
+  // Hollow and open underneath. The top is thick enough for the servo's screws.
+  sketch inside on xz { hollow = polygon([[0, -1 mm], [half - 3.4 mm, -1 mm], [half - 3.4 mm, 3 mm], [28 mm - 3.4 mm + lean * deck, tall - deck], [0, tall - deck]]) }
+  hollow = cut(inside, axis: y)
+  // The turning servo comes up through this opening from below.
+  sketch servo_plan on xy(tall) { opening = rect(12.8 mm, 23 mm, center: [0, 5.5 mm], corner: 0.4 mm) }
+  opening = cut(servo_plan, depth: 10 mm)
+  // Its two screws bite here, also from below.
+  sketch ear_plan on xy(tall - deck + 5 mm) { ear_pilots = repeat(rect(1.6 mm, 2.4 mm, corner: 0.7 mm), at: [[0, near_hole], [0, far_hole]]) }
+  ear_pilots = cut(ear_plan, depth: 5.5 mm)
+  // Way out for that servo's lead, at the back.
+  sketch gate_plan on xz(-30 mm) { gate = polygon([[-13 mm, -1 mm], [13 mm, -1 mm], [13 mm, 12 mm], [-13 mm, 12 mm]], corner: [0, 0, 3 mm, 3 mm]) }
+  gate = cut(gate_plan, depth: 40 mm)
+  // A cable tie through these holds the other three leads, so that they can't tug on the arm.
+  sketch tie_plan on xz(-30 mm) { ties = repeat(rect(3 mm, 5 mm), at: [[-7 mm, 26 mm], [7 mm, 26 mm]]) }
+  ties = cut(tie_plan, depth: 24 mm)
+  frame turn_servo = place(origin: [0, 0, tall - deck], z: [0, 0, 1], x: [0, 1, 0])
+  frame shoulder = place(origin: [0, 0, tall], z: [0, 0, 1], x: [0, -1, 0])
+  frame print_bed = place(origin: [0, 0, tall], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

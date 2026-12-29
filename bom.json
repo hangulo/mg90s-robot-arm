@@ -1,0 +1,18 @@
+{
+  "$comment": "Bill of materials for one arm. packCost is null where the price wasn't written down during the build.",
+  "id": "mg90s-robot-arm",
+  "name": "MG90S Robot Arm",
+  "version": "0.1",
+  "updated": "2026-12-29",
+  "currency": "USD",
+  "items": [
+    { "ref": 1, "item": "MG90S servo", "spec": "180 degrees, 4.8 to 6 V, metal gears", "qty": 4, "packQty": 4, "packCost": null, "note": "Used here: Miuzei. Levers and screws are included" },
+    { "ref": 2, "item": "PCA9685 servo board", "spec": "16 channels, pins soldered on", "qty": 1, "packQty": null, "packCost": null },
+    { "ref": 3, "item": "Freenove ESP32-S3 WROOM board", "spec": "From the Freenove ESP32-S3 kit", "qty": 1, "packQty": null, "packCost": null },
+    { "ref": 4, "item": "Freenove GPIO extension board and breadboard", "spec": "From the same kit", "qty": 1, "packQty": null, "packCost": null },
+    { "ref": 5, "item": "USB-C socket to 2 screw terminals", "spec": "5 V, 3 A", "qty": 1, "packQty": 5, "packCost": 9.99, "note": "Never a 9, 12 or 20 V version" },
+    { "ref": 6, "item": "Jumper wire", "spec": "Male to female", "qty": 7, "packQty": null, "packCost": null },
+    { "ref": 7, "item": "Jumper wire", "spec": "Male to male", "qty": 4, "packQty": null, "packCost": null },
+    { "ref": 8, "item": "PLA filament", "spec": "1.75 mm, about 85 g", "qty": 1, "packQty": null, "packCost": null }
+  ]
+}

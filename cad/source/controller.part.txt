@@ -1,0 +1,32 @@
+partdown 3
+part "ESP32 on its extension board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1b1d21"
+  mass 26 g
+  bought
+  designation "Freenove ESP32-S3 on its extension board (already in the kit)"
+  // Placed like the kit: the ESP32 stands over rows 1 to 10, the tongue's pins sit in rows 13 to 32 (holes d and g).
+  // rough: heights are guesses.
+  sketch strip_plan on xy { strips = repeat(rect(50.8 mm, 2.5 mm), at: [[0, -6.35 mm], [0, 6.35 mm]]) }
+  strips = extrude(strip_plan, 2.6 mm)
+  sketch carrier_plan on xy(2.5 mm) { carrier = rect(33 mm, 52 mm, center: [-43.2 mm, 0]) + rect(55 mm, 15.6 mm, center: [-0.5 mm, 0]) + rect(14 mm, 6 mm, center: [-21 mm, 23 mm]) + rect(14 mm, 6 mm, center: [-21 mm, -23 mm]) }
+  carrier = extrude(carrier_plan, 1.6 mm)
+  sketch label_plan on xy(4 mm) { label = rect(2.8 mm, 48 mm, center: [-29 mm, 0]) }
+  label = extrude(label_plan, 0.3 mm)
+  sketch socket_plan on xy(4 mm) { sockets = repeat(rect(2.5 mm, 50.8 mm), at: [[-58.42 mm, 0], [-33.02 mm, 0]]) }
+  sockets = extrude(socket_plan, 8.6 mm)
+  sketch board_plan on xy(12.5 mm) { board = rect(28.4 mm, 51.4 mm, center: [-45.72 mm, 0]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch radio_plan on xy(14 mm) { radio = rect(18 mm, 25.5 mm, center: [-45.72 mm, 19.4 mm]) }
+  radio = extrude(radio_plan, 3.3 mm)
+  sketch cam_plan on xy(17.2 mm) { cam = rect(8.5 mm, 8.5 mm, center: [-45.72 mm, 13 mm]) }
+  cam = extrude(cam_plan, 6 mm)
+  sketch usb_plan on xy(14 mm) { usb = repeat(rect(9 mm, 8.5 mm), at: [[-51.52 mm, -22.5 mm], [-39.92 mm, -22.5 mm]]) }
+  usb = extrude(usb_plan, 3.2 mm)
+  color label.top "#f4f5f6"
+  color radio.top "#c9cdd3"
+  color radio.sides "#c9cdd3"
+  color usb.top "#c9cdd3"
+  color usb.sides "#c9cdd3"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Servo board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2457a6"
+  mass 12 g
+  bought
+  designation "PCA9685 16-channel servo board, pre-soldered"
+  // rough: common board size, 62.5 x 25.4 with holes 56 x 19. Layout from photos of the real board, not measured.
+  sketch plan on xy { board = rect(62.5 mm, 25.4 mm, corner: 1 mm) }
+  board = extrude(plan, 1.6 mm)
+  holes = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [56 mm, 19 mm]), d: 3 mm)
+  sketch strip_plan on xy(1.6 mm) { strips = repeat(rect(10.2 mm, 7.6 mm), at: [[-19.5 mm, -8 mm], [-6.5 mm, -8 mm], [6.5 mm, -8 mm], [19.5 mm, -8 mm]]) }
+  strips = extrude(strip_plan, 2.5 mm)
+  sketch pin_plan on xy(4.1 mm) { pins = repeat(repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [0, -8 mm], count: [4, 3], step: [2.54 mm, 2.54 mm])), at: [[-19.5 mm, 0], [-6.5 mm, 0], [6.5 mm, 0], [19.5 mm, 0]]) }
+  pins = extrude(pin_plan, 6 mm)
+  sketch power_plan on xy(1.6 mm) { power = rect(7.6 mm, 7.6 mm, center: [0, 8.9 mm]) }
+  power = extrude(power_plan, 9 mm)
+  color power.sides "#2f9e56"
+  sketch cap_plan on xy(1.6 mm) { cap = circle(d: 8 mm, center: [-14.5 mm, 6.5 mm]) }
+  cap = extrude(cap_plan, 11 mm)
+  sketch bus_plan on xy(1.6 mm) { bus = repeat(rect(2.5 mm, 15.2 mm), at: [[-29 mm, 0]]) }
+  bus = extrude(bus_plan, 2.5 mm)
+  sketch bus_pin_plan on yz { bus_pins = repeat(rect(0.64 mm, 0.64 mm), at: plot(i, from: -2.5, to: 2.5, count: 6, at: [2.54 mm * i, 2.9 mm])) }
+  bus_pins_left = extrude(bus_pin_plan, 9 mm, from: 28 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

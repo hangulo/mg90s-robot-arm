@@ -1,0 +1,6 @@
+.DS_Store
+build/
+dist/
+
+# Passwords stay on your own computer
+ota_secret.h

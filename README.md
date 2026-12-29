@@ -1,0 +1,328 @@
+# MG90S Robot Arm: a 3D-printable four-servo desk arm
+
+> ### Work in progress
+>
+> Printed, assembled, and **moving from the phone page**. It hasn't been
+> measured yet, so there are no lift, accuracy or endurance results. See
+> [Status](#status) before you build one.
+
+A small desk arm that turns, lifts, bends and grips. It runs on four MG90S
+hobby servos and an ESP32-S3, prints in about **85 g of PLA** without supports,
+and you drive it from a web page on your phone. No app, no extra Arduino
+libraries.
+
+![MG90S Robot Arm, exploded](photos/arm-exploded.png)
+
+| | Part | | Part |
+|---|---|---|---|
+| **A** | Base | **E** | Claw finger |
+| **B** | Turntable | **F** | MG90S servo, 4 of them |
+| **C** | Upper arm | **G** | Black plastic lever from the servo bag, 4 of them |
+| **D** | Forearm, with the fixed half of the claw | **H** | Bearing ring |
+
+The text on this page uses these letters. A picture with its own letters says so
+under it.
+
+| | |
+|---|---|
+| **Joints** | 4: base turn, shoulder, elbow, claw |
+| **Servos** | 4 × MG90S, 180 degrees (used here: Miuzei) |
+| **Reach** | 142 mm from the shoulder to the middle of the grip (design) |
+| **Shoulder height** | 81 mm above the desk (design) |
+| **Base** | 128 mm across |
+| **Load** | Keep it under about 20 g (estimate, not tested) |
+| **Controller** | Freenove ESP32-S3 WROOM and a PCA9685 servo board |
+| **Servo power** | 5 V, 3 A, separate from the ESP32 |
+| **Control** | Web page on your own Wi-Fi: 3D view, thumb pads, drag the hand, saved poses |
+| **Printed parts** | 6, in PLA, about 85 g (estimate) |
+| **Version** | v0.1 (2026-12-29) |
+| **License** | [Not chosen yet](#license) |
+
+![The arm awake, holding its starting pose](photos/arm-awake.jpg)
+
+*The real arm on December 28, 2026, just after Wake up. In this picture only: A
+upper arm, level. B forearm, about 20 degrees down. C claw, half open. D shoulder
+servo's cable. E servo board. F claw servo's cable. G servo power. E, F and G
+still have to move behind the base, out of the arm's reach.*
+
+---
+
+## Status
+
+| | |
+|---|---|
+| ✅ Works | All parts printed. All four servos wake up and hold the starting pose. The arm moves from the phone page, and the board keeps saved poses and joint corrections through a new upload. 5.06 V measured at the servo board |
+| ⏳ Not confirmed yet | Picking up an object. Each joint over its full range. The USB-C screw adapter in the parts list: this build has run from a USB-A cable on a 5 V, 2.3 A wall port so far |
+| ❌ Not measured | Lifting capacity, accuracy, repeatability, running time |
+
+## How it works
+
+The arm has the joints you do. The turntable (B) is a waist, then come a
+shoulder, an elbow and a hand.
+
+Each servo (F) is a motor, gears, a position sensor and a small driver in one
+case. The ESP32 only decides which angle each one should go to. The PCA9685
+board then repeats that angle to every servo 50 times a second.
+
+The black lever (G) works like a key: the servo's shaft turns the lever, and
+the lever turns the printed part. The bearing ring (H) works like a lazy Susan.
+It carries the weight of the arm, so the base servo only has to turn it.
+
+The code also does the arm's geometry in both directions. It can work out where
+the hand is from the joint angles, and which joint angles put the hand at a
+point. Before each small step it checks that the arm wouldn't hit its own base
+or the desk, unless you switch that check off. The math is in
+[`kinematics.h`](firmware/starter_arm_pca9685/kinematics.h).
+
+## What you need
+
+**Not in the bill of materials, bring your own:**
+
+- A **USB-C charger that lists 5V 3A**, and a USB-C cable.
+- A second **USB cable and port** for the ESP32. A laptop is fine.
+- A **multimeter**. You check the servo voltage before anything is connected.
+- Small Phillips and flat screwdrivers, and a cable tie.
+- **2.4 GHz Wi-Fi**. The ESP32 can't join a 5 GHz network.
+
+No soldering, if your PCA9685 board comes with its pins already on.
+
+> ⚠️ **The servos take 6 V at most.** USB-C adapters for 9, 12 and 20 V look
+> the same as the 5 V one and can burn out all four. Measure first.
+
+## Bill of materials
+
+Machine-readable source: [`bom.json`](bom.json).
+
+| # | Item | Qty | Notes |
+|---|------|-----|-------|
+| 1 | MG90S servo, 180 degrees | 4 | The levers (G) and screws come in the bags. A "360 degree" or "continuous" servo won't work |
+| 2 | PCA9685 16-channel servo board | 1 | Get one with the pins soldered on |
+| 3 | Freenove ESP32-S3 WROOM board | 1 | From the Freenove ESP32-S3 kit |
+| 4 | Freenove GPIO extension board and breadboard | 1 | From the same kit |
+| 5 | USB-C socket to 2 screw terminals, 5 V 3 A | 1 | $9.99 for a pack of 5 (December 2026) |
+| 6 | Jumper wires, male to female | 7 | 4 to the servo board, 3 to lengthen the claw's cable |
+| 7 | Jumper wires, male to male | 4 | Servo power. Centering a servo borrows 3 |
+| 8 | PLA | about 85 g | One or two colors |
+
+Only one price was written down during the build, so there is no total yet.
+
+## Printed parts
+
+| | Part | Qty | Walls | Infill | File |
+|---|---|---|---|---|---|
+| **A** | Base | 1 | 3 | 20% | `base` |
+| **B** | Turntable | 1 | 3 | 30% | `turntable` |
+| **C** | Upper arm | 1 | 4 | 30% | `upper-arm` |
+| **D** | Forearm | 1 | 4 | 30% | `forearm` |
+| **E** | Claw finger | 1 | 4 | 30% | `claw-finger` |
+| **H** | Bearing ring | 1 | 3 | 100% | `bearing-ring-3.6` |
+| | Lever pocket test (optional) | 1 | 4 | 30% | `lever-pocket-test` |
+
+### Print settings
+
+Printed on a **Bambu Lab P2S** in PLA, with a 0.4 mm nozzle and 0.2 mm layers.
+
+- **No supports.** The files are already turned the right way up. The base
+  prints open side up, so its walls lean outward and nothing hangs in the air.
+- The 3MF files carry the walls and infill from the table. **STL files don't**,
+  so set them yourself.
+- [`all-parts.3mf`](cad/3mf/all-parts.3mf) has all six parts on one 256 mm
+  plate. For a second color, print the base on its own.
+
+### Two fits to check first
+
+**The lever pocket.** Servo copies differ a little. Print
+[`lever-pocket-test.3mf`](cad/3mf/lever-pocket-test.3mf) first and press a lever
+into each pocket, starting at one dot. You want the first one where it lies
+flat and doesn't wiggle.
+
+![Lever pocket test piece](photos/lever-pocket-test.png)
+
+*In this picture only: A is the lever, B its toothed end, and C to F are the
+pockets, from tightest to loosest.*
+
+The upper arm, forearm and claw finger here use the **two-dot** size, and the
+turntable uses the **three-dot** size. If yours needs another size, change the pocket in the
+[source files](#make-your-own-version).
+
+**The bearing ring.** The gap under the turntable depends on your servo. If the
+turntable rocks, use a taller ring. If the lever can't reach the servo's shaft,
+use a shorter one. There are five STL heights: 3.2, 3.6, 4.0, 4.4 and 4.8 mm.
+
+## Files
+
+```
+cad/3mf/           Print files with walls and infill set
+cad/stl/           Meshes for any slicer, plus five ring heights
+cad/step/          STEP, for CAD work and remixing
+cad/source/        The parametric design, as text
+docs/              Assembly guide with a picture for each step
+firmware/          Arduino sketches for the ESP32-S3
+photos/            Photos, wiring and step pictures
+bom.json           Bill of materials
+```
+
+## Wiring
+
+Nothing plugged in while you wire.
+
+![Wiring for all four servos](photos/wiring-all-servos.png)
+
+*The letters in this picture are explained under it and are separate from the
+part letters above.*
+
+| Servo board | Goes to |
+|---|---|
+| GND (side pin) | GND rail |
+| SCL | Pin 42 (hole j17) |
+| SDA | Pin 41 (hole j18) |
+| VCC | 3.3V rail |
+| OE and V+ (side pins) | Leave empty |
+| Channels 0, 1, 2, 3 | Base, shoulder, elbow, claw. Brown wire on the black pin |
+| Green screws, V+ and GND | + and - on the 5 V adapter |
+
+> ⚠️ **Never join the servo supply to the ESP32's 5V rail**, and never run all
+> four servos from the ESP32. The two share ground through the GND wire, and
+> nothing else.
+
+## Software
+
+Arduino IDE with the ESP32 core 3.x. Nothing else to install.
+
+1. **Center the servos.** Upload
+   [`servo_test`](firmware/servo_test/servo_test.ino) and connect
+   [one servo at a time](docs/assembly.md#before-you-start-center-every-servo).
+   It swings three times and stops at its middle.
+2. **Load the arm.** Open
+   [`starter_arm_pca9685.ino`](firmware/starter_arm_pca9685/starter_arm_pca9685.ino)
+   and upload it with these settings:
+
+   | Tools menu | Setting |
+   |---|---|
+   | Board | ESP32S3 Dev Module |
+   | Flash Size | 8MB |
+   | Partition Scheme | 8M with spiffs (3MB APP/1.5MB SPIFFS) |
+   | Erase All Flash Before Sketch Upload | Disabled, or it forgets your Wi-Fi and poses |
+
+3. **Put it on your Wi-Fi, once.** There is nothing to type in the code. If the
+   board has no network saved, it makes its own, called **Starter arm setup**
+   (password `starterarm`). Join it on your phone, open `http://192.168.4.1` and
+   enter your network there. The board remembers it.
+4. **Open the page.** Go to `http://arm.local` on a phone on the same Wi-Fi. If
+   that doesn't open, the Serial Monitor at 115200 shows the address.
+5. **Press Wake up.** Keep your fingers clear, because the servos can jump to
+   their middles.
+
+### The phone page
+
+![Three ways to steer the arm](photos/phone-page.png)
+
+*In this picture only. The page is the real one from the code, shown here with a
+simulated arm.*
+
+- **A** Control type. **3D** and **Hand** move the claw to a place. **Joints**
+  turns one joint at a time, by dragging that part of the picture.
+- **B** Where the hand goes. Drag to move it, spread two fingers to reach out,
+  twist them to turn.
+- **C** Green shows how far the hand can reach at this height.
+- **D** Grip. **Tighter** and **Looser** move the claw a little, and holding one
+  keeps going. When the grip is right, press **Save as grab**. From then on,
+  **Grab** closes to exactly that.
+- **E** Thumb pads: the left one turns and reaches, the right one lifts and works
+  the claw. Turn the phone sideways to make the 3D view full screen.
+- **F** The same hand, seen from the side. Drag the blue ring.
+- **G** Everywhere the hand can go.
+
+**Poses** saves up to 24 positions and plays them back in order. **Messages**
+shows what the arm is doing. **Settings** has the desk and base check, and fine
+adjustment for a joint that sits a few degrees off.
+
+> The page has no login. Anyone on your Wi-Fi can open it and move the arm.
+
+### Updates over Wi-Fi (optional)
+
+To upload without the USB cable, make a file called `ota_secret.h` next to the
+sketch, with your own password in this one line, and upload once over USB:
+
+```cpp
+#define OTA_PASSWORD "pick-your-own"
+```
+
+After that the board accepts updates over Wi-Fi, only while the arm is asleep.
+In this build, `arduino-cli` couldn't find the board on the network, but
+`espota.py` from the ESP32 core worked. `.gitignore` keeps `ota_secret.h` out of
+git. Never commit it.
+
+## Assembly
+
+Step-by-step instructions with a picture each:
+**[docs/assembly.md](docs/assembly.md)**.
+
+The short version: center every servo, base servo (F) into the base (A), ring
+(H) and turntable (B) on top, shoulder servo, upper arm (C), forearm (D), claw
+finger (E).
+
+## Make your own version
+
+- **STEP files** in [`cad/step`](cad/step) open in Fusion, Onshape, FreeCAD and
+  most other CAD programs. `four-servo-arm-assembly.step` is the whole arm in
+  position.
+- **The parametric source** is in [`cad/source`](cad/source): plain text files
+  in Partdown, the CAD language of Claude's 3D Builds. Each starts with its main
+  sizes, such as the length of the upper arm and your servo's hole spacing.
+
+If you change a length, change it in `kinematics.h` too, or the arm will be
+wrong about where its hand is.
+
+## Known behaviour
+
+Read this before you conclude you assembled it wrong.
+
+- **The arm sinks when it's switched off.** A servo only holds its position
+  with power and a signal. Rest the arm on something before you switch it off.
+- **It jumps when it wakes up.** Servos can't tell the ESP32 where they are, so
+  the first move goes straight to the middle. Hold the arm near that pose, then
+  let go.
+- **The elbow stops on its way down.** The code keeps the claw 2 mm above the
+  desk. Raise the shoulder first, and the forearm has room.
+- **It can't reach a small ball lying on the desk everywhere.** With the grip 15
+  to 30 mm above the desk, it reaches 75 to 125 mm from the middle of the base
+  (calculated). A low stand, such as a bottle cap, helps.
+- **The board goes silent on USB.** Unplug the cable between the ESP32 and the
+  computer, and plug it back in. If that isn't enough, hold BOOT, tap RST, let
+  go of BOOT, and replug.
+- **A shoulder that sits 11 mm low means the servo is upside down.** The shaft
+  is at the same end as the cable, and the cable end belongs at the top.
+- **The servo looks too big for its opening** if you put it in from the wrong
+  side. It goes in shaft first, from the side with the lever pocket, with the
+  cable left outside.
+- **A faint line around the base is normal.** It's where the solid floor ends
+  and the thin walls begin.
+- **If the ESP32 restarts when several joints move**, suspect the servo supply.
+  Four servos straining at once can pull about 2.8 A (estimate).
+
+![Shoulder servo, wrong and right](photos/shoulder-servo-direction.jpg)
+
+*In this picture only: A is the cable end of the shoulder servo, at the bottom
+on the left (wrong) and at the top on the right (correct). B is the upper arm, C
+a mounting screw and S the servo's shaft.*
+
+## Test data
+
+None yet. The plan is to measure the lift limit, how closely the hand returns
+to a saved pose, and the current with all four joints moving. Results will go
+in `docs/`.
+
+## Credits
+
+The layout of this page follows
+[HD20 by Robrotics](https://github.com/robrotics/hd20). The arm shares no parts
+or files with it. The 3D design, code and pictures were made with Claude.
+
+## License
+
+Not chosen yet. Until there is one, please ask before you reuse or sell the files.
+
+**No warranty.** Printed parts fail. Don't put this anywhere a failure could
+hurt someone, and have someone qualified check the design and wiring before you
+rely on it.

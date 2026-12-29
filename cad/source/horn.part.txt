@@ -1,0 +1,20 @@
+partdown 3
+part "Servo arm" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#ffffff"
+  mass 0.5 g
+  bought
+  designation "One-sided arm that comes with the servo"
+  param horn_hub = 6.7 mm in 5..9 mm "Width of round end"
+  param horn_tip = 17 mm in 14..24 mm "Hole to tip"
+  // Round end, length and thickness measured on a real one.
+  sketch arm_plan on xy(1.4 mm) { arm = circle(d: horn_hub) + circle(d: 4.4 mm, center: [horn_tip - 2.2 mm, 0]) + polygon([[0, -horn_hub / 2], [horn_tip - 2.2 mm, -2.2 mm], [horn_tip - 2.2 mm, 2.2 mm], [0, horn_hub / 2]]) }
+  arm = extrude(arm_plan, 2 mm)
+  sketch hub_plan on xy(-0.9 mm) { hub = circle(d: horn_hub) }
+  hub = extrude(hub_plan, 2.5 mm)
+  sketch bore_plan on xy(1.6 mm) { bore = circle(d: 5 mm) }
+  bore = cut(bore_plan, depth: 3 mm)
+  sketch screw_plan on xy(3.5 mm) { screw_hole = circle(d: 2.2 mm) }
+  screw_hole = cut(screw_plan, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

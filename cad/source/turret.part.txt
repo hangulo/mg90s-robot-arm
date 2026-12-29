@@ -1,0 +1,46 @@
+partdown 3
+part "Turret" {
+  material "PLA"
+  color "#3f8f9b"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param servo_shaft = 12.8 mm in 10..14 mm "Servo: tab to shaft tip"
+  param servo_holes = 27.2 mm in 26..30 mm "Servo: between screw holes"
+  param horn_hub = 6.7 mm in 5..9 mm "Servo arm: width of round end"
+  param horn_tip = 17 mm in 14..24 mm "Servo arm: hole to tip"
+  let near_hole = 5.5 mm - servo_holes / 2
+  let far_hole = 5.5 mm + servo_holes / 2
+  let pocket = horn_hub + 1.4 mm
+  let pocket_end = horn_tip - 2.2 mm
+  let axis_z = 33.4 mm
+  // Turns on the body and holds the next servo on its side.
+  sketch disc_plan on xy(2.8 mm) { disc = circle(d: 46 mm) }
+  disc = extrude(disc_plan, 5 mm)
+  // The bearing ring sits in this groove, so the servo's shaft carries no tilting load.
+  sketch groove_plan on disc.bottom { groove = circle(d: 42.6 mm) - circle(d: 35.9 mm) }
+  groove = cut(groove_plan, depth: 0.8 mm)
+  // Upright plate for the servo.
+  sketch plate_plan on yz(-11 mm) { plate = rect(4 mm, 40 mm, center: [6.5 mm, 25.9 mm]) }
+  plate = extrude(plate_plan, 22 mm)
+  // Two side ribs keep the plate from flexing.
+  sketch rib_plan on yz(-11 mm) { rib = polygon([[6 mm, 6 mm], [6 mm, 38 mm], [2 mm, 38 mm], [-13 mm, 12 mm], [-13 mm, 6 mm]]) }
+  left_rib = extrude(rib_plan, 2.6 mm)
+  sketch rib_plan_b on yz(8.4 mm) { rib = polygon([[6 mm, 6 mm], [6 mm, 38 mm], [2 mm, 38 mm], [-13 mm, 12 mm], [-13 mm, 6 mm]]) }
+  right_rib = extrude(rib_plan_b, 2.6 mm)
+  // The lever drops in here from above and turns the disc. Slightly roomier than the other pockets, since a finger barely fits between the ribs.
+  sketch arm_plan on xy(7.8 mm) { arm_room = circle(d: pocket) + circle(d: 5.8 mm, center: [0, -pocket_end]) + polygon([[-pocket / 2, 0], [-2.9 mm, -pocket_end], [2.9 mm, -pocket_end], [pocket / 2, 0]]) }
+  arm_room = cut(arm_plan, depth: 3.2 mm)
+  sketch hub_plan on xy(7.8 mm) { hub_room = circle(d: pocket + 0.1 mm) }
+  hub_room = cut(hub_plan, depth: 6 mm)
+  frame servo_seat = place(origin: [0, 4.5 mm, axis_z], z: [0, 1, 0], x: [0, 0, -1])
+  frame servo_side = place(origin: [0, 10 mm, axis_z], z: [0, 1, 0], x: [0, 0, -1])
+  sketch servo_plan on servo_side { opening = rect(23 mm, 12.8 mm, center: [5.5 mm, 0], corner: 0.4 mm) }
+  opening = cut(servo_plan, depth: 7 mm)
+  sketch pilot_plan on servo_side { pilots = repeat(rect(2.4 mm, 1.6 mm, corner: 0.7 mm), at: [[near_hole, 0], [far_hole, 0]]) }
+  pilots = cut(pilot_plan, depth: 7 mm)
+  frame arm_seat = place(origin: [0, 0, 3.6 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame ring_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift = place(origin: [0, servo_shaft + 2.2 mm, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 2.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
