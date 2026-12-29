@@ -17,9 +17,9 @@ libraries.
 
 **Videos and progress:** [@hectorangulo_ on X](https://x.com/hectorangulo_)
 
-> **Using a different starter kit?** Many diagrams here show the Freenove
-> ESP32-S3 starter kit. Other ESP32 kits should be very similar, because their
-> breadboards are, so you can still follow along. The pins may sit in different
+> **You don't need the Freenove kit.** Some pictures here show the Freenove
+> ESP32-S3 starter kit, because that makes them easier to follow. An ESP32 and a
+> breadboard are enough, and other starter kits should look very similar. The pins may sit in different
 > places on your board or extension board, so go by the pin **number**, not the
 > hole. If your board doesn't have pins 41 and 42, pick two free ones and change
 > `SDA_PIN` and `SCL_PIN` at the top of
@@ -49,7 +49,7 @@ under it.
 | **Shoulder height** | 81 mm above the desk (design) |
 | **Base** | 128 mm across |
 | **Load** | Keep it under about 20 g (estimate, not tested) |
-| **Controller** | Freenove ESP32-S3 WROOM and a PCA9685 servo board |
+| **Controller** | ESP32 (used here: Freenove ESP32-S3 WROOM) and a PCA9685 servo board |
 | **Servo power** | 5 V, 3 A, separate from the ESP32. One servo draws about 120 to 250 mA moving and 700 mA stuck ([source](https://protosupplies.com/product/servo-motor-micro-mg90s/)) |
 | **Control** | Web page on your own Wi-Fi: 3D view, thumb pads, drag the hand, saved poses |
 | **Printed parts** | 6, in PLA, about 88 g (estimate) |
