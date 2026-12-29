@@ -1,12 +1,12 @@
 {
-  "$comment": "Bill of materials for one arm. packCost is the price of the smallest pack, before shipping and tax, looked up in late 2026.",
+  "$comment": "Bill of materials for one arm. packCost is the price of the smallest pack (PLA: only the amount used), before shipping and tax, looked up in late 2026.",
   "id": "mg90s-robot-arm",
   "name": "MG90S Robot Arm",
   "version": "0.1",
   "updated": "2026-12-29",
   "currency": "USD",
-  "total": 84.31,
-  "totalItems1To3": 32.48,
+  "total": 67.9,
+  "totalWithoutItems4To7": 34.06,
   "items": [
     {"ref": 1, "item": "MG90S servo", "spec": "180 degrees, 4.8 to 6 V, metal gears", "qty": 4, "unit": "pcs", "packQty": 4, "packCost": 15, "note": "Used here: Miuzei. Levers and screws included. Amazon price, approximate"},
     {"ref": 2, "item": "PCA9685 servo board", "spec": "16 channels, pins soldered on", "qty": 1, "unit": "pcs", "packQty": 1, "packCost": 7.49, "source": "https://shillehtek.com/products/pca9685-16-channel-12-bit-pwm-servo-motor-driver-i2c-for-arduino"},
@@ -15,6 +15,6 @@
     {"ref": 5, "item": "Breadboard", "spec": "830 holes", "qty": 1, "unit": "pcs", "packQty": 1, "packCost": 5.95, "source": "https://www.adafruit.com/product/239", "note": "Included in most ESP32 starter kits"},
     {"ref": 6, "item": "Jumper wire", "spec": "Male to female", "qty": 7, "unit": "pcs", "packQty": 40, "packCost": 3.95, "source": "https://www.adafruit.com/product/826"},
     {"ref": 7, "item": "Jumper wire", "spec": "Male to male", "qty": 4, "unit": "pcs", "packQty": 40, "packCost": 3.95, "source": "https://adafruit.com/product/759"},
-    {"ref": 8, "item": "PLA filament", "spec": "1.75 mm", "qty": 88, "unit": "g", "packQty": 1000, "packCost": 17.99, "source": "https://3dprintgearlab.com/guides/bambu-lab-filament/", "note": "Weight is an estimate"}
+    {"ref": 8, "item": "PLA filament", "spec": "1.75 mm", "qty": 88, "unit": "g", "packQty": 88, "packCost": 1.58, "source": "https://3dprintgearlab.com/guides/bambu-lab-filament/", "note": "Only what the arm uses, at 17.99 per kg. Weight is an estimate"}
   ]
 }
