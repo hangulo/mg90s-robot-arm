@@ -40,7 +40,7 @@ under it.
 
 | | |
 |---|---|
-| **Cost** | About $33 if you have the ESP32-S3 kit, wires and filament, about $118 from zero ([parts list](#bill-of-materials)) |
+| **Cost** | About $33 if you already have an ESP32, breadboard, wires and filament, about $84 if you have none of them ([parts list](#bill-of-materials)) |
 | **Joints** | 4: base turn, shoulder, elbow, claw |
 | **Joint limits in the code** | Base 80 degrees each way, shoulder -30 to 75, elbow -100 to 60, claw 2 to 50 |
 | **Joint speed** | 90 degrees per second at most (set in the code) |
@@ -113,17 +113,26 @@ Machine-readable source: [`bom.json`](bom.json). Prices are in US dollars, for
 the smallest pack you can buy, before shipping and tax. They were looked up in
 late 2026, so check them before you order.
 
+> **Recommended, not required:** I used the
+> [Freenove ESP32-S3 Ultimate Starter Kit](https://store.freenove.com/collections/for-esp32-s3)
+> (FNK0082, about $60). It has the board, a breadboard and an extension board that
+> labels the pins, and it matches the wiring pictures here. With a starter kit,
+> skip items 4 and 5, and check it for jumper wires.
+
+The list below assumes you don't have a kit.
+
 | # | Item | Qty | Price | Notes |
 |---|------|-----|-------|-------|
 | 1 | MG90S servo, 180 degrees | 4 | about $15 for 4 | Used here: Miuzei, pack of 4, on Amazon. [Waveshare](https://www.waveshare.com/mg90s-servo.htm) sells single ones for about $2.50. The levers (G) and screws come in the bags. A "360 degree" or "continuous" servo won't work |
 | 2 | PCA9685 16-channel servo board | 1 | [$7.49](https://shillehtek.com/products/pca9685-16-channel-12-bit-pwm-servo-motor-driver-i2c-for-arduino) | Get one with the pins soldered on, like this one |
 | 3 | USB-C socket to 2 screw terminals, 5 V 3 A | 1 | $9.99 for 5 | MEIRIYFA on Amazon, B0H2Q1CMPX |
-| | **If you already have the kit, wires and filament** | | **about $33** | |
-| 4 | Freenove ESP32-S3 Ultimate Starter Kit (FNK0082) | 1 | [$59.99](https://store.freenove.com/collections/for-esp32-s3) | The arm uses three things from it: the ESP32-S3 WROOM board, the GPIO extension board and the breadboard. The board alone is [$19.99](https://store.freenove.com/products/fnk0085), but then you need your own way to wire it. [Another starter kit](#mg90s-robot-arm-a-3d-printable-four-servo-desk-arm) should work too |
-| 5 | Jumper wires, male to female | 7 | [$3.95 for 40](https://www.adafruit.com/product/826) | 4 to the servo board, 3 to lengthen the claw's cable. Check your kit first |
-| 6 | Jumper wires, male to male | 4 | [$3.95 for 40](https://adafruit.com/product/759) | Servo power. Centering a servo borrows 3. Check your kit first |
-| 7 | PLA, 1.75 mm | 88 g | [$17.99 for 1 kg](https://3dprintgearlab.com/guides/bambu-lab-filament/) | One arm uses about $1.60 of it |
-| | **Everything, from zero** | | **about $118** | |
+| 4 | ESP32 board | 1 | [$19.99](https://store.freenove.com/products/fnk0085) | The price is for the Freenove ESP32-S3 used here. Others should work with [the right pins](#mg90s-robot-arm-a-3d-printable-four-servo-desk-arm). Get one with the pins soldered on |
+| 5 | Breadboard, 830 holes | 1 | [$5.95](https://www.adafruit.com/product/239) | If your ESP32 covers the holes on both sides, put it across two breadboards |
+| 6 | Jumper wires, male to female | 7 | [$3.95 for 40](https://www.adafruit.com/product/826) | 4 to the servo board, 3 to lengthen the claw's cable |
+| 7 | Jumper wires, male to male | 4 | [$3.95 for 40](https://adafruit.com/product/759) | Servo power. Centering a servo borrows 3 |
+| 8 | PLA, 1.75 mm | 88 g | [$17.99 for 1 kg](https://3dprintgearlab.com/guides/bambu-lab-filament/) | One arm uses about $1.60 of it |
+| | **Everything** | | **about $84** | |
+| | **Only items 1 to 3**, if you have the rest | | **about $33** | |
 
 No 5V 3A USB-C charger at home? A 20 W one is about $15 to $20 more.
 
