@@ -6,7 +6,6 @@
   "updated": "2026-12-29",
   "currency": "USD",
   "total": 67.9,
-  "totalWithoutItems4To7": 34.06,
   "items": [
     {"ref": 1, "item": "MG90S servo", "spec": "180 degrees, 4.8 to 6 V, metal gears", "qty": 4, "unit": "pcs", "packQty": 4, "packCost": 15, "note": "Used here: Miuzei. Levers and screws included. Amazon price, approximate"},
     {"ref": 2, "item": "PCA9685 servo board", "spec": "16 channels, pins soldered on", "qty": 1, "unit": "pcs", "packQty": 1, "packCost": 7.49, "source": "https://shillehtek.com/products/pca9685-16-channel-12-bit-pwm-servo-motor-driver-i2c-for-arduino"},

@@ -40,7 +40,7 @@ under it.
 
 | | |
 |---|---|
-| **Cost** | About $34 if you already have an ESP32, breadboard and wires, about $68 if you don't ([parts list](#bill-of-materials)) |
+| **Cost** | About $68 in parts, if you have a 3D printer ([parts list](#bill-of-materials)) |
 | **Joints** | 4: base turn, shoulder, elbow, claw |
 | **Joint limits in the code** | Base 80 degrees each way, shoulder -30 to 75, elbow -100 to 60, claw 2 to 50 |
 | **Joint speed** | 90 degrees per second at most (set in the code) |
@@ -131,8 +131,7 @@ The list below assumes you don't have a kit.
 | 6 | Jumper wires, male to female | 7 | [$3.95 for 40](https://www.adafruit.com/product/826) | 4 to the servo board, 3 to lengthen the claw's cable |
 | 7 | Jumper wires, male to male | 4 | [$3.95 for 40](https://adafruit.com/product/759) | Servo power. Centering a servo borrows 3 |
 | 8 | PLA, 1.75 mm | 88 g | about $1.60 | Only what the arm uses, at [$17.99 a kilogram](https://3dprintgearlab.com/guides/bambu-lab-filament/) |
-| | **Everything** | | **about $68** | |
-| | **Without items 4 to 7**, if you have an ESP32, breadboard and wires | | **about $34** | |
+| | **Total** | | **about $68** | |
 
 No 5V 3A USB-C charger at home? A 20 W one is about $15 to $20 more.
 
